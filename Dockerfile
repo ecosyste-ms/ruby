@@ -66,8 +66,7 @@ COPY --from=builder $APP_ROOT/public/assets $APP_ROOT/public/assets
 
 RUN adduser -D app \
  && mkdir -p tmp/pids log \
- && chown -R app tmp log db/schema.rb \
- && ln -s tmp/stats_export.json stats_export.json
+ && chown -R app tmp log db/schema.rb
 USER app
 
 # Startup
