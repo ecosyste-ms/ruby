@@ -15,5 +15,7 @@ coverage/
 .LSOverride
 
 data/
+stats_export.json
+tmp/stats_export.json
 .ruby-lsp
 *.dump

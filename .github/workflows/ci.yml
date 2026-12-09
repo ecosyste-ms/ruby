@@ -46,6 +46,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check the stats export in the container
+        run: |
+          touch stats_export.json tmp/stats_export.json
+          docker build -t ruby-export-test .
+          docker run --rm -i --network host -e RAILS_ENV=production -e SECRET_KEY_BASE_DUMMY=1 \
+            -e REDIS_URL=redis://localhost:6379/1 ruby-export-test sh -eu <<'SH'
+          test "$(id -u)" -ne 0
+          test ! -e stats_export.json
+          bundle exec rake stats_middleware:export
+          ruby -rjson -e 'abort unless JSON.parse(File.read("stats_export.json")).fetch("days") == 30'
+          SH
       - name: Install dependent libraries
         run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev
       - name: Set up Node
