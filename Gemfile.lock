@@ -297,10 +297,6 @@ GEM
       actionpack (>= 6.1)
       activesupport (>= 6.1)
       sprockets (>= 3.0.0)
-    stats-middleware (0.1.0)
-      logger
-      rack (>= 2.0)
-      redis (>= 4.0)
     stemmify (0.0.2)
     thor (1.5.0)
     tilt (2.10.0)
@@ -379,7 +375,6 @@ DEPENDENCIES
   simple_form
   sitemap_generator
   sprockets-rails
-  stats-middleware
   stemmify
   web-console
   webmock
@@ -525,7 +520,6 @@ CHECKSUMS
   sitemap_generator (7.1.1) sha256=ab2a133d512a7b33ed713a27a9977f61d8379c9943e3b79900243fc1c4f7f81d
   sprockets (4.4.1) sha256=fbd665edad0916de5c7abefef0fc616866a60c5e48ce2846f39ac3fc5df9e184
   sprockets-rails (3.5.2) sha256=a9e88e6ce9f8c912d349aa5401509165ec42326baf9e942a85de4b76dbc4119e
-  stats-middleware (0.1.0) sha256=33da5964467523d676f957b5fc0e32d670dff2524084fc3181b148646884cbe3
   stemmify (0.0.2) sha256=81d529fde51aa206ebbf61f6a142fc41882a1259e1e0f7f783cf6b8ef6aafbc9
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
