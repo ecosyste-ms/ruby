@@ -2,6 +2,7 @@ production:
   ignore_errors:
     - ActiveRecord::RecordNotFound
     - ActionController::RoutingError
+    - ActionController::UnknownFormat
     - ActiveRecord::QueryCanceled
     - Rack::Timeout::RequestTimeoutException
     - Faraday::ConnectionFailed 
