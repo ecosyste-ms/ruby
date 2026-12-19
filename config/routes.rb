@@ -17,7 +17,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       resources :issues 
       resources :jobs
-      resources :projects, constraints: { id: /.*/ }, only: [:index, :show] do
+      resources :projects, constraints: { id: /\d+/ }, only: [:index, :show] do
         collection do
           get :lookup
           get :packages
@@ -29,7 +29,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :projects, constraints: { id: /.*/ } do
+  resources :projects, constraints: { id: /\d+/ } do
     collection do
       post :lookup
       get :lookup
