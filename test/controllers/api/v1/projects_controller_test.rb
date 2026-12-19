@@ -25,4 +25,21 @@ class Api::V1::ProjectsControllerTest < ActionDispatch::IntegrationTest
       'https://example.com/support'
     ], result['funding_links']
   end
+
+  test 'show finds a project by id with a format suffix' do
+    project = create(:project)
+
+    get "/api/v1/projects/#{project.id}.json"
+
+    assert_response :success
+    assert_equal project.id, response.parsed_body['id']
+  end
+
+  test 'show does not match paths below a project' do
+    project = create(:project)
+
+    get "/api/v1/projects/#{project.id}/actionview/README.rdoc"
+
+    assert_response :not_found
+  end
 end

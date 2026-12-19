@@ -22,6 +22,12 @@ class ProjectsControllerTest < ActionDispatch::IntegrationTest
         assert_not_nil assigns(:project)
         assert_equal @project_without_sync, assigns(:project)
       end
+
+      should "not render the project for paths below it" do
+        get "/projects/#{@project.id}/actionview/README.rdoc"
+
+        assert_response :not_found
+      end
     end
 
     context "GET #index" do
